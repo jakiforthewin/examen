@@ -1,0 +1,1 @@
+cambios hechos: se agregaron los validadores para las herramientas en su mayor parte, aun falta cambiar el validador del código para que pueda saber si es un código repetido 
