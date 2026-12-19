@@ -75,11 +75,11 @@ def unidadesCategoria(diccionarioHerramientas, diccionarioBodega, categoria):
 
 
 
-def busquedaPrecio(herramientas, bodega, p_min, p_max):
+def busquedaPrecio(herramientas, bodega, precioMinimo, precioMaximo):
     resultados = []
     for codigo, datos in bodega.items():
         precio, unidades = datos
-        if p_min <= precio <= p_max and unidades > 0 and buscarCodigo(herramientas, codigo):
+        if precioMinimo <= precio <= precioMaximo and unidades > 0 and buscarCodigo(herramientas, codigo):
             resultados.append(f"{herramientas[codigo][0]}--{codigo}")
     resultados.sort(key=str.lower)
     if resultados:
@@ -346,16 +346,16 @@ while opcion != 6:
 
             while True:
                 try:
-                    p_min = int(input("Ingrese precio mínimo: "))
-                    p_max = int(input("Ingrese precio máximo: "))
+                    precioMinimo = int(input("Ingrese precio mínimo: "))
+                    precioMaximo = int(input("Ingrese precio máximo: "))
                 except ValueError:
                     print("Debe ingresar valores enteros")
                     continue
-                if p_min < 0 or p_max < 0 or p_min > p_max:
+                if precioMinimo < 0 or precioMaximo < 0 or precioMinimo > precioMaximo:
                     print("El precio mínimo debe ser mayor o igual a cero y menor o igual al precio máximo")
                     continue
                 break
-            busquedaPrecio(diccionarioHerramientas, diccionarioBodega, p_min, p_max)
+            busquedaPrecio(diccionarioHerramientas, diccionarioBodega, precioMinimo, precioMaximo)
 
 
 
